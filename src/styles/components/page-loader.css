@@ -1,0 +1,23 @@
+/* Minimal full-page centered spinner shown while a lazy route chunk loads */
+.page-loader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: var(--bg-app);
+}
+
+.page-loader-spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid var(--border-light);
+    border-top-color: #1976d2;
+    border-radius: 50%;
+    animation: pl-spin 0.7s linear infinite;
+}
+
+@keyframes pl-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

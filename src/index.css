@@ -1,0 +1,417 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Global CSS design tokens — light and dark themes
+   Applied via data-theme="dark" on <html>
+═══════════════════════════════════════════════════════════════════ */
+
+/* ── Light tokens ──────────────────────────────────────────────── */
+:root {
+    --bg-app: #f7f8fa;
+    --bg-card: #ffffff;
+    --bg-hover: #f4f6f8;
+    --bg-input: #ffffff;
+    --bg-thead: #f9fafb;
+    --bg-badge-blue: #eff6ff;
+    --bg-badge-green: #f0fdf4;
+    --bg-badge-amber: #fffbeb;
+    --bg-badge-purple: #f5f3ff;
+    --bg-badge-red: #fef2f2;
+
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --text-muted: #9ca3af;
+    --text-label: #374151;
+
+    --border: #e5e7eb;
+    --border-light: #f3f4f6;
+    --border-thead: #f3f4f6;
+
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-hover: 0 8px 28px rgba(0, 0, 0, 0.10);
+
+    --chip-active-bg: #eff6ff;
+    --chip-active-txt: #1d4ed8;
+    --chip-active-bdr: #bfdbfe;
+}
+
+/* ── Dark tokens ───────────────────────────────────────────────── */
+[data-theme="dark"] {
+    --bg-app: #0f1117;
+    --bg-card: #1a1d27;
+    --bg-hover: #22263a;
+    --bg-input: #1e2130;
+    --bg-thead: #1e2130;
+    --bg-badge-blue: rgba(29, 78, 216, 0.18);
+    --bg-badge-green: rgba(21, 128, 61, 0.18);
+    --bg-badge-amber: rgba(180, 83, 9, 0.18);
+    --bg-badge-purple: rgba(109, 40, 217, 0.18);
+    --bg-badge-red: rgba(220, 38, 38, 0.18);
+
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --text-label: #cbd5e1;
+
+    --border: #2d3248;
+    --border-light: #252840;
+    --border-thead: #252840;
+
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+    --shadow-hover: 0 8px 28px rgba(0, 0, 0, 0.4);
+
+    --chip-active-bg: rgba(29, 78, 216, 0.18);
+    --chip-active-txt: #93c5fd;
+    --chip-active-bdr: rgba(29, 78, 216, 0.4);
+}
+
+/* ── Base resets ───────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg-app);
+    color: var(--text-primary);
+    font-family: 'Inter', 'Roboto', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.2s, color 0.2s;
+}
+
+/* ═══════════════════════════════════════════════════════
+   Dashboard overrides
+═══════════════════════════════════════════════════════ */
+.db-page {
+    background: var(--bg-app);
+}
+
+.db-stat-card,
+.db-chart-card,
+.db-table-card {
+    background: var(--bg-card);
+    box-shadow: var(--shadow-card);
+    color: var(--text-primary);
+}
+
+.db-stat-label {
+    color: var(--text-secondary);
+}
+
+.db-stat-value {
+    color: var(--text-primary);
+}
+
+.db-stat-sub {
+    color: var(--text-muted);
+}
+
+.db-chart-title {
+    color: var(--text-primary);
+}
+
+.db-chart-subtitle {
+    color: var(--text-muted);
+}
+
+.db-table th {
+    background: var(--bg-thead);
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-thead);
+}
+
+.db-table td {
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.db-table tr:hover td {
+    background: var(--bg-hover);
+}
+
+.db-header h1 {
+    color: var(--text-primary);
+}
+
+.db-header p {
+    color: var(--text-secondary);
+}
+
+.db-badge.in-stock {
+    background: var(--bg-badge-green);
+}
+
+.db-badge.low {
+    background: var(--bg-badge-amber);
+}
+
+.db-badge.out {
+    background: var(--bg-badge-red);
+}
+
+/* ═══════════════════════════════════════════════════════
+   Product list / card overrides
+═══════════════════════════════════════════════════════ */
+.pl-page {
+    background: var(--bg-app);
+}
+
+.pc-card {
+    background: var(--bg-card);
+    box-shadow: var(--shadow-card);
+}
+
+.pc-card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.pc-img-wrap {
+    background: var(--bg-thead);
+}
+
+.pc-title {
+    color: var(--text-primary);
+}
+
+.pc-review-count {
+    color: var(--text-muted);
+}
+
+.pc-price {
+    color: var(--text-primary);
+}
+
+.pl-header h1 {
+    color: var(--text-primary);
+}
+
+.pl-header p {
+    color: var(--text-secondary);
+}
+
+.pl-result-count {
+    color: var(--text-secondary);
+}
+
+.pl-result-count strong {
+    color: var(--text-primary);
+}
+
+.pl-category-chip {
+    background: var(--bg-hover);
+    color: var(--text-label);
+    border-color: transparent;
+}
+
+.pl-category-chip:hover,
+.pl-category-chip.active {
+    background: var(--chip-active-bg);
+    color: var(--chip-active-txt);
+    border-color: var(--chip-active-bdr);
+}
+
+/* Product modal */
+.pdm-panel {
+    background: var(--bg-card);
+}
+
+.pdm-header {
+    border-bottom-color: var(--border-light);
+}
+
+.pdm-header h2 {
+    color: var(--text-primary);
+}
+
+.pdm-close-btn {
+    background: var(--bg-hover);
+    color: var(--text-secondary);
+}
+
+.pdm-close-btn:hover {
+    background: var(--border);
+    color: var(--text-primary);
+}
+
+.pdm-image-wrap {
+    background: var(--bg-thead);
+}
+
+.pdm-title {
+    color: var(--text-primary);
+}
+
+.pdm-description {
+    color: var(--text-secondary);
+}
+
+.pdm-detail-label {
+    color: var(--text-muted);
+}
+
+.pdm-detail-value {
+    color: var(--text-label);
+}
+
+.pdm-divider {
+    background: var(--border-light);
+}
+
+.pdm-price {
+    color: var(--text-primary);
+}
+
+.pdm-footer {
+    border-top-color: var(--border-light);
+}
+
+/* ═══════════════════════════════════════════════════════
+   Users table overrides
+═══════════════════════════════════════════════════════ */
+.up-page {
+    background: var(--bg-app);
+}
+
+.up-table-card {
+    background: var(--bg-card);
+    box-shadow: var(--shadow-card);
+}
+
+.up-header h1 {
+    color: var(--text-primary);
+}
+
+.up-header p {
+    color: var(--text-secondary);
+}
+
+.up-result-count {
+    color: var(--text-secondary);
+}
+
+.up-result-count strong {
+    color: var(--text-primary);
+}
+
+.up-search-input {
+    background: var(--bg-input);
+    border-color: var(--border);
+    color: var(--text-primary);
+}
+
+.up-search-input:focus {
+    border-color: #1976d2;
+}
+
+.up-user-name {
+    color: var(--text-primary);
+}
+
+.up-user-email {
+    color: var(--text-muted);
+}
+
+.up-company-name {
+    color: var(--text-primary);
+}
+
+.up-company-dept {
+    color: var(--text-secondary);
+}
+
+.up-location {
+    color: var(--text-label);
+}
+
+.up-pagination {
+    border-top-color: var(--border-light);
+}
+
+.up-page-info {
+    color: var(--text-secondary);
+}
+
+.up-page-info strong {
+    color: var(--text-primary);
+}
+
+.up-per-page {
+    color: var(--text-secondary);
+}
+
+.up-per-page select {
+    background: var(--bg-input);
+    border-color: var(--border);
+    color: var(--text-primary);
+}
+
+.up-page-btn {
+    background: var(--bg-card);
+    border-color: var(--border);
+    color: var(--text-label);
+}
+
+.up-page-btn:hover:not(:disabled) {
+    background: var(--bg-hover);
+    border-color: var(--border);
+}
+
+/* ═══════════════════════════════════════════════════════
+   User form overrides
+═══════════════════════════════════════════════════════ */
+.uf-page {
+    background: var(--bg-app);
+}
+
+.uf-card {
+    background: var(--bg-card);
+    box-shadow: var(--shadow-card);
+}
+
+.uf-topbar-info h1 {
+    color: var(--text-primary);
+}
+
+.uf-topbar-info p {
+    color: var(--text-secondary);
+}
+
+.uf-section-title {
+    color: var(--text-muted);
+    border-bottom-color: var(--border-light);
+}
+
+.uf-label {
+    color: var(--text-label);
+}
+
+.uf-input,
+.uf-select,
+.uf-textarea {
+    background: var(--bg-input);
+    border-color: var(--border);
+    color: var(--text-primary);
+}
+
+.uf-input::placeholder,
+.uf-textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.uf-back-btn,
+.uf-cancel-btn {
+    background: var(--bg-card);
+    border-color: var(--border);
+    color: var(--text-label);
+}
+
+.uf-back-btn:hover,
+.uf-cancel-btn:hover {
+    background: var(--bg-hover);
+    border-color: var(--border);
+}
+
+.uf-radio-label,
+.uf-checkbox-label {
+    color: var(--text-label);
+}

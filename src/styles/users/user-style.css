@@ -1,0 +1,297 @@
+/* ─── Users Page ────────────────────────────────────────────────── */
+.up-page {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-family: 'Inter', 'Roboto', system-ui, sans-serif;
+    min-height: 100vh;
+}
+
+/* ─── Header ────────────────────────────────────────────────────── */
+.up-header h1 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 2px;
+}
+
+.up-header p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* ─── Toolbar ───────────────────────────────────────────────────── */
+.up-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.up-result-count {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.up-result-count strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Search input */
+.up-search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.up-search-icon {
+    position: absolute;
+    left: 11px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+}
+
+.up-search-input {
+    padding: 8px 12px 8px 34px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-family: inherit;
+    color: var(--text-primary);
+    background: var(--bg-input);
+    width: 230px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.up-search-input:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.12);
+}
+
+.up-search-input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Create button */
+.up-create-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: #1976d2;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s;
+    font-family: inherit;
+}
+
+.up-create-btn:hover {
+    background: #1565c0;
+}
+
+/* ─── Table card ────────────────────────────────────────────────── */
+.up-table-card {
+    background: var(--bg-card);
+    border-radius: 14px;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ─── User cell ─────────────────────────────────────────────────── */
+.up-user-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.up-user-info .up-user-name {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+.up-user-info .up-user-email {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* ─── Company cell ──────────────────────────────────────────────── */
+.up-company-name {
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.up-company-dept {
+    font-size: 0.73rem;
+    color: var(--text-secondary);
+}
+
+/* ─── Location cell ─────────────────────────────────────────────── */
+.up-location {
+    font-size: 0.82rem;
+    color: var(--text-label);
+}
+
+/* ─── Role badge ────────────────────────────────────────────────── */
+.up-role-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    letter-spacing: 0.2px;
+}
+
+.up-role-badge.admin {
+    background: var(--bg-badge-blue);
+    color: #1d4ed8;
+    border: 1px solid var(--chip-active-bdr);
+}
+
+.up-role-badge.moderator {
+    background: var(--bg-badge-purple);
+    color: #6d28d9;
+    border: 1px solid rgba(109, 40, 217, 0.25);
+}
+
+.up-role-badge.user {
+    background: var(--bg-badge-green);
+    color: #15803d;
+    border: 1px solid rgba(21, 128, 61, 0.25);
+}
+
+/* ─── Pagination row ────────────────────────────────────────────── */
+.up-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-top: 1px solid var(--border-light);
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.up-page-info {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+.up-page-info strong {
+    color: var(--text-primary);
+}
+
+.up-page-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+}
+
+.up-page-btn {
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-card);
+    color: var(--text-label);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    font-family: inherit;
+}
+
+.up-page-btn:hover:not(:disabled) {
+    background: var(--bg-hover);
+    border-color: var(--border);
+}
+
+.up-page-btn.active {
+    background: #1976d2;
+    border-color: #1976d2;
+    color: #fff;
+}
+
+.up-page-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* per-page select */
+.up-per-page {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+.up-per-page select {
+    padding: 4px 8px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-family: inherit;
+    color: var(--text-primary);
+    background: var(--bg-input);
+    cursor: pointer;
+    outline: none;
+}
+
+/* ─── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+    .up-page {
+        padding: 16px;
+        gap: 14px;
+    }
+
+    .up-search-input {
+        width: 180px;
+    }
+}
+
+@media (max-width: 640px) {
+    .up-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .up-search-input {
+        width: 100%;
+    }
+
+    .up-search-wrap {
+        width: 100%;
+    }
+
+    .up-pagination {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .up-page-controls {
+        flex-wrap: wrap;
+    }
+}

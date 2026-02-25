@@ -1,0 +1,56 @@
+/* ─── Auth Layout ─────────────────────────────────────────────── */
+:root {
+    --auth-form-max-width: 420px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+}
+
+/* ─── Full-page wrapper with image background ─────────────────── */
+.auth-layout {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', 'Roboto', system-ui, sans-serif;
+    background-image: url('/src/assets/images/auth-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ─── Form panel ──────────────────────────────────────────────── */
+.auth-form-panel {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    width: 100%;
+}
+
+.auth-form-inner {
+    width: 100%;
+    max-width: var(--auth-form-max-width);
+}
+
+/* ─── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 480px) {
+    .auth-form-panel {
+        padding: 1.25rem;
+        align-items: flex-start;
+        padding-top: 2.5rem;
+    }
+}

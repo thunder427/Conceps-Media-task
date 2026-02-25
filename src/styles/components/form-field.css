@@ -1,0 +1,115 @@
+/* ═══════════════════════════════════════════════════════════════
+   FormField component styles
+   Uses CSS custom properties from index.css (light / dark mode)
+═══════════════════════════════════════════════════════════════ */
+
+/* ── Wrapper ───────────────────────────────────────────────────── */
+.ff-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* ── Label ─────────────────────────────────────────────────────── */
+.ff-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-label, #374151);
+    letter-spacing: 0.1px;
+}
+
+.ff-req {
+    color: #ef4444;
+    margin-left: 2px;
+    font-weight: 700;
+}
+
+/* ── Input ─────────────────────────────────────────────────────── */
+.ff-input {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    font-size: 0.85rem;
+    font-family: inherit;
+    color: var(--text-primary, #111827);
+    background: var(--bg-input, #fff);
+    border: 1.5px solid var(--border, #e5e7eb);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    box-sizing: border-box;
+}
+
+.ff-input::placeholder {
+    color: var(--text-muted, #9ca3af);
+}
+
+.ff-input:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.12);
+}
+
+/* ── Select ────────────────────────────────────────────────────── */
+.ff-select {
+    width: 100%;
+    height: 38px;
+    padding: 0 32px 0 12px;
+    font-size: 0.85rem;
+    font-family: inherit;
+    color: var(--text-primary, #111827);
+    background: var(--bg-input, #fff);
+    border: 1.5px solid var(--border, #e5e7eb);
+    border-radius: 8px;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    /* custom caret */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    box-sizing: border-box;
+}
+
+.ff-select:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.12);
+}
+
+/* ── Error states ──────────────────────────────────────────────── */
+.ff-input.ff-error,
+.ff-select.ff-error {
+    border-color: #ef4444;
+    background-color: var(--bg-input, #fff);
+}
+
+.ff-input.ff-error:focus,
+.ff-select.ff-error:focus {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+
+/* ── Error message ─────────────────────────────────────────────── */
+.ff-error-msg {
+    font-size: 0.72rem;
+    color: #ef4444;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.ff-error-msg::before {
+    content: '⚠';
+    font-size: 0.7rem;
+}
+
+/* ── Disabled ──────────────────────────────────────────────────── */
+.ff-input:disabled,
+.ff-select:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background: var(--bg-hover, #f4f6f8);
+}

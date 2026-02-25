@@ -1,0 +1,346 @@
+/* ─── Dashboard Layout ─────────────────────────────────────────── */
+.db-page {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    font-family: 'Inter', 'Roboto', system-ui, sans-serif;
+    min-height: 100vh;
+}
+
+/* ─── Page header ──────────────────────────────────────────────── */
+.db-header h1 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 2px;
+}
+
+.db-header p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* ─── Stat cards row ───────────────────────────────────────────── */
+.db-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.db-stat-card {
+    background: var(--bg-card);
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: box-shadow 0.2s;
+}
+
+.db-stat-card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.db-stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.db-stat-icon.blue {
+    background: var(--bg-badge-blue);
+    color: #1d4ed8;
+}
+
+.db-stat-icon.green {
+    background: var(--bg-badge-green);
+    color: #15803d;
+}
+
+.db-stat-icon.amber {
+    background: var(--bg-badge-amber);
+    color: #b45309;
+}
+
+.db-stat-icon.purple {
+    background: var(--bg-badge-purple);
+    color: #7e22ce;
+}
+
+.db-stat-info {
+    min-width: 0;
+}
+
+.db-stat-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.db-stat-value {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.db-stat-sub {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    margin-top: 1px;
+}
+
+/* ─── Charts row ───────────────────────────────────────────────── */
+.db-charts {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 20px;
+    min-width: 0;
+}
+
+/* ─── Chart card ───────────────────────────────────────────────── */
+.db-chart-card {
+    background: var(--bg-card);
+    border-radius: 14px;
+    padding: 22px 24px 16px;
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.2s;
+    /* prevent ApexCharts SVG from overflowing the card */
+    overflow: hidden;
+    min-width: 0;
+}
+
+.db-chart-card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.db-chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4px;
+}
+
+.db-chart-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 2px;
+}
+
+.db-chart-subtitle {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* ─── Product table card ───────────────────────────────────────── */
+.db-table-card {
+    background: var(--bg-card);
+    border-radius: 14px;
+    padding: 22px 0 0;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+}
+
+.db-table-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px 18px;
+}
+
+.db-table-card-header h2 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.db-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+}
+
+.db-table thead th {
+    padding: 10px 16px;
+    text-align: left;
+    background: var(--bg-thead);
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.5px;
+    border-top: 1px solid var(--border-thead);
+    border-bottom: 1px solid var(--border-thead);
+}
+
+.db-table tbody td {
+    padding: 13px 16px;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: middle;
+}
+
+.db-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.db-table tbody tr:hover td {
+    background: var(--bg-hover);
+}
+
+.db-product-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.db-product-thumb {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: var(--bg-thead);
+    flex-shrink: 0;
+}
+
+.db-product-name {
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 180px;
+}
+
+.db-product-brand {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.db-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.db-badge.in-stock {
+    background: var(--bg-badge-green);
+    color: #15803d;
+}
+
+.db-badge.low {
+    background: var(--bg-badge-amber);
+    color: #b45309;
+}
+
+.db-badge.out {
+    background: var(--bg-badge-red);
+    color: #dc2626;
+}
+
+.db-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #f59e0b;
+    font-weight: 600;
+    font-size: 0.82rem;
+}
+
+/* ─── Table: horizontal scroll on small screens ────────────────── */
+.db-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ─── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+    .db-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .db-charts {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .db-page {
+        padding: 20px;
+        gap: 18px;
+    }
+
+    .db-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    /* stack charts vertically on tablet */
+    .db-charts {
+        grid-template-columns: 1fr;
+    }
+
+    .db-product-name {
+        max-width: 120px;
+    }
+}
+
+@media (max-width: 600px) {
+    .db-page {
+        padding: 16px;
+        gap: 14px;
+    }
+
+    .db-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .db-stat-card {
+        padding: 14px 14px;
+        gap: 12px;
+    }
+
+    .db-stat-value {
+        font-size: 1.15rem;
+    }
+
+    .db-stat-label {
+        font-size: 0.68rem;
+    }
+
+    .db-chart-card {
+        padding: 16px 14px 10px;
+    }
+
+    .db-table-card-header {
+        padding: 0 16px 14px;
+    }
+}
+
+@media (max-width: 420px) {
+    .db-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .db-stat-card {
+        padding: 16px;
+    }
+}
