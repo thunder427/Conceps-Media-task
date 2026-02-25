@@ -111,7 +111,6 @@ All colours are CSS custom properties defined in `src/index.css`:
 ```bash
 # 1. Clone the repository
 git clone <repo-url>
-cd product-dashboard
 
 # 2. Install dependencies
 npm install
